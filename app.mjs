@@ -121,7 +121,7 @@ byId('calendar-button')?.addEventListener('click', () => {
 });
 const scheduleRows = document.querySelectorAll('.schedule-list li');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-for (const row of scheduleRows) {
+for (const row of document.querySelectorAll('.schedule-list--firecrackers li')) {
   const popFirecracker = () => {
     if (reducedMotion.matches || row.classList.contains('is-popping')) return;
     row.classList.add('is-popping');
