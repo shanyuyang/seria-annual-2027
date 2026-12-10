@@ -1,10 +1,10 @@
-import {countdown,eventState} from './core.mjs';
+import {countdown,eventState} from './core.mjs?v=20261210-gala1';
 
 const byId = id => document.getElementById(id);
 const ja = document.documentElement.lang === 'ja';
 
 const copy = {
-  today: ja ? 'お会いするのは、今日' : '相聚，就在今天',
+  today: ja ? '夕食会が始まりました' : '答谢晚宴开始了',
   past: ja ? 'ご参加ありがとうございました' : '感谢相聚，期待再会',
   upcoming: ja ? 'お会いできる日まで、あと' : '距离相聚，还有',
   calendarTitle: ja ? '2027年 上海Seria年次忘年会' : '2027 上海 Seria 年会',
@@ -19,14 +19,48 @@ const copy = {
     : '已生成日历文件；如微信未打开，可用系统浏览器下载'
 };
 
+function showFireworks() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sky = document.createElement('div');
+  sky.className = 'gala-fireworks';
+  sky.setAttribute('aria-hidden', 'true');
+
+  const positions = [[21, 27], [72, 24], [48, 50], [84, 56], [17, 67], [56, 17], [64, 71]];
+  const colors = ['#c84a60', '#bc772d', '#ffca7b', '#9c284b', '#f59e58'];
+  const radius = Math.min(180, innerWidth * 0.28, innerHeight * 0.23);
+  positions.forEach(([x, y], index) => {
+    const burst = document.createElement('div');
+    burst.className = 'gala-firework';
+    burst.style.left = `${x}%`;
+    burst.style.top = `${y}%`;
+    burst.style.setProperty('--firework-delay', `${index * 460}ms`);
+    for (let i = 0; i < 24; i++) {
+      const spark = document.createElement('span');
+      spark.style.color = colors[(i + index) % colors.length];
+      spark.style.setProperty('--spark-angle', `${i * 15 + index * 7}deg`);
+      spark.style.setProperty('--spark-distance', `${radius * (0.58 + (i % 4) * 0.14)}px`);
+      burst.append(spark);
+    }
+    sky.append(burst);
+  });
+  document.body.append(sky);
+  setTimeout(() => sky.remove(), 5200);
+}
+
+let fireworksPlayed = false;
 function refreshCountdown() {
-  for (const [key, value] of Object.entries(countdown())) {
+  const now = Date.now();
+  for (const [key, value] of Object.entries(countdown(now))) {
     const node = byId(key);
     if (node) node.textContent = String(value).padStart(2, '0');
   }
-  const state = eventState();
+  const state = eventState(now);
   const title = byId('countdown-title');
   if (title) title.textContent = copy[state];
+  if (state === 'today' && !fireworksPlayed) {
+    fireworksPlayed = true;
+    showFireworks();
+  }
 }
 refreshCountdown();
 setInterval(refreshCountdown, 1000);

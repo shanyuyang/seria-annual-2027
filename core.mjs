@@ -1,7 +1,7 @@
-export const EVENT_START = Date.parse('2026-12-25T00:00:00+08:00');
-export const EVENT_END = Date.parse('2026-12-26T00:00:00+08:00');
+export const EVENT_START = Date.parse('2026-12-25T18:00:00+08:00');
+export const EVENT_END = Date.parse('2026-12-25T22:30:00+08:00');
 export function countdown(now = Date.now()) {
-  let seconds = Math.max(0, Math.floor((EVENT_START - now) / 1000));
+  let seconds = Math.max(0, Math.ceil((EVENT_START - now) / 1000));
   const days = Math.floor(seconds / 86400); seconds %= 86400;
   const hours = Math.floor(seconds / 3600); seconds %= 3600;
   return { days, hours, minutes: Math.floor(seconds / 60), seconds: seconds % 60 };

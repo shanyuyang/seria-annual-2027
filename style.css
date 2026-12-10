@@ -242,7 +242,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .schedule-activity { min-width: 0; }
 .schedule-title {
   display: block;
-  font: 700 16px/1.7 var(--serif);
+  font: 400 16px/1.7 var(--serif);
   letter-spacing: 0.4px;
   color: var(--ink);
 }
@@ -438,4 +438,34 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   .js-anim .schedule-day .schedule-list li,
   .js-anim .detail-lines--after-schedule { opacity: 1; transform: none; }
   .js-anim .schedule-day .schedule-list::before { transform: none; }
+}
+
+.schedule-list li:first-child .schedule-title,
+.schedule-list li.schedule-highlight .schedule-title { font-weight: 700; }
+
+.gala-fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gala-firework { position: absolute; }
+.gala-firework span {
+  position: absolute;
+  width: 12px;
+  height: 3px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, currentColor 65%, #fff0d2);
+  box-shadow: 2px 0 7px currentColor;
+  animation: gala-spark 1.9s cubic-bezier(.12,.57,.36,1) var(--firework-delay) both;
+}
+@keyframes gala-spark {
+  0% { opacity: 0; transform: rotate(var(--spark-angle)) translateX(0) scale(.6); }
+  12% { opacity: 1; }
+  60% { opacity: .95; }
+  100% { opacity: 0; transform: rotate(var(--spark-angle)) translateX(var(--spark-distance)) scale(.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gala-fireworks { display: none; }
 }
