@@ -167,7 +167,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 .schedule-day-num {
   display: inline-block;
-  font: 400 40px/1 var(--serif);
+  font: 700 40px/1 var(--serif);
   letter-spacing: 1.5px;
   color: var(--red);
   font-variant-numeric: tabular-nums;
@@ -231,6 +231,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   transform: scale(1.2);
 }
 .schedule-time {
+  font-weight: 700;
   color: var(--rose);
   font-size: 13.5px;
   line-height: 1.7;
@@ -241,11 +242,12 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .schedule-activity { min-width: 0; }
 .schedule-title {
   display: block;
-  font: 400 16px/1.7 var(--serif);
+  font: 700 16px/1.7 var(--serif);
   letter-spacing: 0.4px;
   color: var(--ink);
 }
 .schedule-list small {
+  font-weight: 700;
   display: block;
   margin-top: 3px;
   font-size: 12.5px;
