@@ -565,8 +565,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 @keyframes music-note-spin {
   to { transform: rotate(360deg); }
 }
-.music-credit { display: block; margin-top: 4px; font-size: inherit; }
-.music-credit a { text-decoration: underline; }
 @media (max-width: 800px) {
   .music-toggle {
     right: calc(14px + env(safe-area-inset-right, 0px));
