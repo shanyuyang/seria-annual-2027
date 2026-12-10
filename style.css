@@ -166,8 +166,8 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 .schedule-day {
   display: grid;
-  grid-template-columns: 205px 1fr;
-  gap: 24px 48px;
+  grid-template-columns: 140px 1fr;
+  gap: 24px 40px;
   align-items: start;
 }
 .schedule-day + .schedule-day { margin-top: 56px; }
