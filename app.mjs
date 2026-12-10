@@ -119,9 +119,23 @@ byId('calendar-button')?.addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast(copy.calendarToast);
 });
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const scheduleRows = document.querySelectorAll('.schedule-list li');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const row of scheduleRows) {
+  const popFirecracker = () => {
+    if (reducedMotion.matches || row.classList.contains('is-popping')) return;
+    row.classList.add('is-popping');
+    setTimeout(() => row.classList.remove('is-popping'), 600);
+  };
+  row.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') popFirecracker();
+  });
+  row.addEventListener('click', popFirecracker);
+}
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
   document.documentElement.classList.add('js-anim');
-  document.querySelectorAll('.schedule-list li').forEach((li, i) => {
+  scheduleRows.forEach((li, i) => {
     li.style.setProperty('--stagger', `${Math.min(i, 10) * 48}ms`);
   });
   const io = new IntersectionObserver(entries => {
