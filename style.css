@@ -153,10 +153,11 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   font-family: var(--subtitle-font, var(--serif));
   font-weight: var(--subtitle-weight, 400);
 }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .schedule {
   max-width: 760px;
-  padding-top: 55px;
-  padding-bottom: 48px;
+  margin-inline: auto;
+  padding-top: 48px;
   text-align: center;
 }
 .schedule-header { margin-bottom: 24px; }
@@ -168,7 +169,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .schedule-time { display: inline-block; margin-inline-end: .7em; white-space: nowrap; color: var(--red); font-variant-numeric: tabular-nums; }
 .schedule-list small { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
 @media (max-width: 800px) {
-  .schedule { padding-top: 33px; padding-bottom: 33px; }
+  .schedule { padding-top: 36px; }
   .schedule-list li { font-size: 15px; }
   .mobile-bar--share-only { justify-content: center; }
 }
