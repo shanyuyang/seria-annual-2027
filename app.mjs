@@ -81,6 +81,7 @@ if (musicToggle && backgroundMusic) {
   const preferenceKey = 'seria-annual-2027-music-muted';
   let musicMuted = false;
   let bufferedMusicSource;
+  let autoplayHintShown = false;
   try {
     musicMuted = localStorage.getItem(preferenceKey) === 'true';
   } catch {
@@ -118,7 +119,12 @@ if (musicToggle && backgroundMusic) {
       await backgroundMusic.play();
     } catch (error) {
       if (backgroundMusic.paused) showMusicState(false);
-      if (showError && error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
+      if (error.name === 'NotAllowedError') {
+        if (!musicMuted && !autoplayHintShown) {
+          autoplayHintShown = true;
+          toast(ja ? '音符をタップして音楽を再生' : '点音符开启音乐');
+        }
+      } else if (showError && error.name !== 'AbortError') {
         toast(ja ? '音楽を再生できませんでした。もう一度お試しください。' : '音乐未能播放，请再试一次。');
       }
     }
@@ -149,7 +155,12 @@ if (musicToggle && backgroundMusic) {
   };
   document.addEventListener('touchend', playAfterGesture, {passive: true});
   document.addEventListener('click', playAfterGesture);
-  void playMusic();
+
+  const playWhenVisible = () => {
+    if (document.visibilityState === 'visible') void playMusic();
+  };
+  document.addEventListener('visibilitychange', playWhenVisible);
+  playWhenVisible();
 }
 
 function share() {
