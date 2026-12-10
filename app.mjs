@@ -79,37 +79,55 @@ const musicToggle = byId('music-toggle');
 const backgroundMusic = byId('background-music');
 if (musicToggle && backgroundMusic) {
   const preferenceKey = 'seria-annual-2027-music-muted';
-  const label = musicToggle.querySelector('.music-label');
   let musicMuted = false;
+  let bufferedMusicSource;
   try {
     musicMuted = localStorage.getItem(preferenceKey) === 'true';
   } catch {
     // The page can still play music when storage is unavailable.
   }
 
-  const syncMusicControl = () => {
-    const playing = !backgroundMusic.paused;
+  const showMusicState = playing => {
     musicToggle.setAttribute('aria-pressed', String(playing));
-    label.textContent = playing ? (ja ? 'ミュート' : '静音') : (ja ? '音楽' : '音乐');
+    musicToggle.title = playing ? (ja ? '音楽をミュート' : '关闭音乐') : (ja ? '音楽を再生' : '开启音乐');
   };
 
   const playMusic = async (showError = false) => {
     if (musicMuted || !backgroundMusic.paused) return;
-    if (!backgroundMusic.hasAttribute('src') || backgroundMusic.error) {
-      backgroundMusic.src = backgroundMusic.dataset.src;
-    }
     try {
+      if (!backgroundMusic.hasAttribute('src') || backgroundMusic.error) {
+        if (backgroundMusic.hasAttribute('data-buffered')) {
+          // This CloudBase endpoint returns the full file even for byte-range requests.
+          bufferedMusicSource ??= fetch(backgroundMusic.dataset.src)
+            .then(response => {
+              if (!response.ok) throw new Error('Background music request failed');
+              return response.blob();
+            })
+            .then(blob => URL.createObjectURL(blob))
+            .catch(error => {
+              bufferedMusicSource = undefined;
+              throw error;
+            });
+          const source = await bufferedMusicSource;
+          if (musicMuted || !backgroundMusic.paused) return;
+          backgroundMusic.src = source;
+        } else {
+          backgroundMusic.src = backgroundMusic.dataset.src;
+        }
+      }
       await backgroundMusic.play();
     } catch (error) {
-      syncMusicControl();
-      if (showError && error.name !== 'AbortError') {
+      if (backgroundMusic.paused) showMusicState(false);
+      if (showError && error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
         toast(ja ? '音楽を再生できませんでした。もう一度お試しください。' : '音乐未能播放，请再试一次。');
       }
     }
   };
 
-  backgroundMusic.addEventListener('play', syncMusicControl);
-  backgroundMusic.addEventListener('pause', syncMusicControl);
+  backgroundMusic.addEventListener('playing', () => showMusicState(true));
+  for (const event of ['pause', 'waiting', 'ended', 'error']) {
+    backgroundMusic.addEventListener(event, () => showMusicState(false));
+  }
   musicToggle.addEventListener('click', () => {
     musicMuted = !backgroundMusic.paused;
     try {
@@ -117,14 +135,20 @@ if (musicToggle && backgroundMusic) {
     } catch {
       // The current page still honors the selected setting.
     }
-    if (musicMuted) backgroundMusic.pause();
-    else void playMusic(true);
+    if (musicMuted) {
+      backgroundMusic.pause();
+      showMusicState(false);
+    } else {
+      void playMusic(true);
+    }
   });
 
   // A real page interaction lets browsers that block audible autoplay start playback.
-  document.addEventListener('click', event => {
+  const playAfterGesture = event => {
     if (event.isTrusted && !musicToggle.contains(event.target)) void playMusic();
-  });
+  };
+  document.addEventListener('touchend', playAfterGesture, {passive: true});
+  document.addEventListener('click', playAfterGesture);
   void playMusic();
 }
 

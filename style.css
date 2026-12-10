@@ -534,24 +534,38 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 
 .music-toggle {
-  min-height: 44px;
-  flex-shrink: 0;
-  padding: 0 9px;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 1px solid #cbb9a4;
+  border-radius: 50%;
   background: transparent;
   color: var(--red);
-  font-size: 12px;
-  white-space: nowrap;
+}
+.music-note {
+  display: block;
+  width: 28px;
+  height: 28px;
+  font: 26px/28px system-ui, sans-serif;
+  text-align: center;
 }
 .music-toggle[aria-pressed="true"] {
-  border-color: #d7b98c;
-  background: #f3e6d6;
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--paper);
+}
+.music-toggle[aria-pressed="true"] .music-note {
+  animation: music-note-spin 2.8s linear infinite;
+}
+@keyframes music-note-spin {
+  to { transform: rotate(360deg); }
 }
 .music-toggle + .share-button { margin-left: 0; }
 .music-credit { display: block; margin-top: 4px; font-size: inherit; }
 .music-credit a { text-decoration: underline; }
 @media (max-width: 480px) {
-  .masthead { column-gap: 9px; }
-  .music-toggle { padding-inline: 5px; font-size: 11px; }
+  .masthead { column-gap: 7px; }
 }
