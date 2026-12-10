@@ -163,8 +163,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 .schedule-day + .schedule-day { margin-top: 44px; }
 .schedule-day-meta {
-  position: sticky;
-  top: 36px;
   padding-top: 4px;
 }
 .schedule-day-num {
