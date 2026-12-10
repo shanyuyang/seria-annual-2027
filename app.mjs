@@ -85,3 +85,18 @@ byId('calendar-button')?.addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast(copy.calendarToast);
 });
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js-anim');
+  document.querySelectorAll('.schedule-list li').forEach((li, i) => {
+    li.style.setProperty('--stagger', `${Math.min(i, 10) * 48}ms`);
+  });
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    }
+  }, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
+  document.querySelectorAll('.schedule-day, .detail-lines--after-schedule').forEach(el => io.observe(el));
+}

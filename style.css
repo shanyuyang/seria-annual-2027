@@ -185,17 +185,21 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .schedule-list {
   list-style: none;
   margin: 0;
-  padding: 2px 0 2px 26px;
+  padding: 0 0 0 28px;
   position: relative;
 }
 .schedule-list::before {
   content: "";
   position: absolute;
   left: 4px;
-  top: 14px;
-  bottom: 14px;
+  top: 22px;
+  bottom: 22px;
   width: 1px;
-  background: linear-gradient(to bottom, var(--gold), rgba(215, 185, 140, 0.28));
+  background: linear-gradient(to bottom, var(--gold), rgba(215, 185, 140, 0.35));
+  transform-origin: top center;
+}
+.schedule-list:has(li:only-child)::before {
+  display: none;
 }
 .schedule-list li {
   position: relative;
@@ -204,17 +208,27 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   gap: 4px 24px;
   align-items: baseline;
   padding: 10px 0;
+  transition: transform .25s ease;
 }
 .schedule-list li::before {
   content: "";
   position: absolute;
-  left: -25px;
+  left: -27px;
   top: 19px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--paper);
   border: 1.5px solid var(--gold);
+  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.schedule-list li:hover {
+  transform: translateX(3px);
+}
+.schedule-list li:hover::before {
+  background: var(--gold);
+  border-color: var(--rose);
+  transform: scale(1.2);
 }
 .schedule-time {
   color: var(--rose);
@@ -240,7 +254,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 .schedule-list li.schedule-highlight {
   margin: 8px 0 8px -12px;
-  padding: 13px 18px 13px 14px;
+  padding: 13px 18px 13px 10px;
   background: linear-gradient(135deg, rgba(114, 31, 44, 0.055), rgba(215, 185, 140, 0.14));
   border-left: 2px solid var(--red);
   border-radius: 0 3px 3px 0;
@@ -248,11 +262,52 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .schedule-list li.schedule-highlight::before {
   left: -17px;
   top: 22px;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   background: var(--red);
   border-color: var(--red);
   box-shadow: 0 0 0 3px var(--paper);
+  animation: emberPulse 3.2s ease-in-out infinite;
+}
+.schedule-list li.schedule-highlight:hover::before {
+  background: var(--red);
+  border-color: var(--red);
+}
+@keyframes emberPulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--paper), 0 0 0 3px rgba(163, 60, 71, 0.32); }
+  50% { box-shadow: 0 0 0 3px var(--paper), 0 0 0 8px rgba(163, 60, 71, 0); }
+}
+.js-anim .schedule-day .schedule-day-meta,
+.js-anim .schedule-day .schedule-list li,
+.js-anim .detail-lines--after-schedule {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.js-anim .schedule-day .schedule-list::before {
+  transform: scaleY(0);
+}
+.js-anim .schedule-day.is-visible .schedule-day-meta {
+  opacity: 1;
+  transform: none;
+  transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+.js-anim .schedule-day.is-visible .schedule-list::before {
+  transform: scaleY(1);
+  transition: transform .95s cubic-bezier(.22, 1, .36, 1) .12s;
+}
+.js-anim .schedule-day.is-visible .schedule-list li {
+  opacity: 1;
+  transform: none;
+  transition: opacity .55s cubic-bezier(.22, 1, .36, 1) var(--stagger, 0ms), transform .55s cubic-bezier(.22, 1, .36, 1) var(--stagger, 0ms);
+}
+.js-anim .schedule-day.is-visible .schedule-list li:hover {
+  transform: translateX(3px);
+  transition: transform .25s ease;
+}
+.js-anim .detail-lines--after-schedule.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s cubic-bezier(.22, 1, .36, 1) .1s, transform .7s cubic-bezier(.22, 1, .36, 1) .1s;
 }
 .schedule-list li.schedule-highlight .schedule-time {
   color: var(--red);
@@ -323,7 +378,11 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
     width: 20px;
   }
   .schedule-list {
-    padding-left: 20px;
+    padding-left: 22px;
+  }
+  .schedule-list::before {
+    top: 20px;
+    bottom: 20px;
   }
   .schedule-list li {
     grid-template-columns: 92px 1fr;
@@ -331,15 +390,15 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
     padding: 9px 0;
   }
   .schedule-list li::before {
-    left: -19px;
+    left: -21px;
     top: 17px;
   }
   .schedule-list li.schedule-highlight {
     margin: 7px 0 7px -8px;
-    padding: 11px 12px 11px 10px;
+    padding: 11px 12px 11px 6px;
   }
   .schedule-list li.schedule-highlight::before {
-    left: -13px;
+    left: -15px;
     top: 20px;
   }
   .schedule-time { font-size: 13px; }
