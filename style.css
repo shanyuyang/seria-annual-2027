@@ -488,8 +488,10 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   .schedule-title { font-size: 14px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
   body { animation: appear .65s ease-out both; }
+}
+@media (prefers-reduced-motion: no-preference) {
   .page-reveal { opacity: 0; }
   .page-reveal.is-visible, .page-reveal:focus-within { opacity: 1; transition: opacity .7s ease-out; }
 }

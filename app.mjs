@@ -99,7 +99,7 @@ if (musicToggle && backgroundMusic) {
       if (!backgroundMusic.hasAttribute('src') || backgroundMusic.error) {
         if (backgroundMusic.hasAttribute('data-buffered')) {
           // This CloudBase endpoint returns the full file even for byte-range requests.
-          bufferedMusicSource ??= fetch(backgroundMusic.dataset.src)
+          bufferedMusicSource ??= fetch(backgroundMusic.dataset.src, {priority: "low"})
             .then(response => {
               if (!response.ok) throw new Error('Background music request failed');
               return response.blob();
