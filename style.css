@@ -156,6 +156,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .schedule-block { padding-top: 28px; }
 .detail-lines--after-schedule { margin-top: 56px; }
+.detail-lines--after-schedule .detail-row { border-bottom: 0; }
 .schedule-tz {
   text-align: right;
   font-size: 11px;
@@ -209,8 +210,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   grid-template-columns: 126px 1fr;
   gap: 6px 28px;
   align-items: baseline;
-  padding: 18px 0;
-  border-bottom: 1px solid #dfd0be;
+  padding: 12px 0;
 }
 .schedule-time {
   color: var(--red);
@@ -233,9 +233,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   font-size: 12.5px;
   line-height: 1.75;
   color: var(--muted);
-}
-.schedule-list li.schedule-highlight {
-  border-bottom-color: #d2beaa;
 }
 .schedule-list li.schedule-highlight .schedule-title {
   color: var(--red);
@@ -272,7 +269,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   .schedule-list li {
     grid-template-columns: 98px 1fr;
     gap: 4px 14px;
-    padding: 15px 0;
+    padding: 10px 0;
   }
   .schedule-time { font-size: 13px; }
   .schedule-title { font-size: 15px; line-height: 1.6; }
