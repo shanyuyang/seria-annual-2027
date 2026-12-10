@@ -147,3 +147,18 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
     bottom: -130px;
   }
 }
+
+.schedule { padding-top: 55px; padding-bottom: 48px; }
+.schedule-header { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 20px; margin-bottom: 24px; }
+.schedule-header h2 { color: var(--red); }
+.schedule-header p { color: var(--muted); font-size: 13px; }
+.schedule h3 { margin-top: 25px; padding: 10px 0; color: var(--red); font-size: 18px; font-weight: 600; border-bottom: 1px solid #cdbcaa; }
+.schedule-list { list-style: none; margin: 0; padding: 0; }
+.schedule-list li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 14px; border-bottom: 1px solid #dac8b0; padding: 12px 0; font-size: 15px; line-height: 1.55; }
+.schedule-time { white-space: nowrap; color: var(--red); font-variant-numeric: tabular-nums; }
+.schedule-list small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+@media (max-width: 800px) {
+  .schedule { padding-top: 33px; padding-bottom: 33px; }
+  .schedule-list li { grid-template-columns: 6.6rem minmax(0, 1fr); gap: 10px; font-size: 14px; }
+  .mobile-bar--share-only { justify-content: center; }
+}
