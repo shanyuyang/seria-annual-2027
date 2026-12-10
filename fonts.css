@@ -1,14 +1,14 @@
 /* Self-hosted Noto Serif subsets for the Chinese and Japanese invitation. */
 @font-face{
   font-family:"Seria Serif SC";
-  src:url("./assets/fonts/serif-sc.woff2?v=20261210-font2") format("woff2");
+  src:url("./assets/fonts/serif-sc.woff2?v=20261210-editorial1") format("woff2");
   font-weight:400;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
   font-family:"Seria Serif JP";
-  src:url("./assets/fonts/serif-jp.woff2?v=20261210-font2") format("woff2");
+  src:url("./assets/fonts/serif-jp.woff2?v=20261210-editorial1") format("woff2");
   font-weight:400;
   font-style:normal;
   font-display:swap;
