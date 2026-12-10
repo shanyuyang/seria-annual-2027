@@ -7,7 +7,7 @@ const copy = {
   today: ja ? 'お会いするのは、今日' : '相聚，就在今天',
   past: ja ? 'ご参加ありがとうございました' : '感谢相聚，期待再会',
   upcoming: ja ? 'お会いできる日まで、あと' : '距离相聚，还有',
-  calendarTitle: ja ? '2027年 上海Seria年次懇親会' : '2027 上海 Seria 年会',
+  calendarTitle: ja ? '2027年 上海Seria年次忘年会' : '2027 上海 Seria 年会',
   calendarLocation: ja
     ? '溪云杏谷民宿（中国・浙江省杭州市桐廬県分水鎮朝陽村、珠洞坞銀杏景区の北西約150m）'
     : '溪云杏谷民宿，浙江省杭州市桐庐县分水镇朝阳村（珠洞坞银杏景区西北约150米）',
@@ -98,5 +98,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }
     }
   }, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
+  document.querySelectorAll('main > .letter, main > .countdown-section, .details > .section-index, .details > .details-heading, footer').forEach(section => {
+    section.classList.add('page-reveal');
+    io.observe(section);
+  });
   document.querySelectorAll('.schedule-day, .detail-lines--after-schedule').forEach(el => io.observe(el));
 }

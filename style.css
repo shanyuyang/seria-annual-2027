@@ -425,3 +425,15 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   .schedule-time { font-size: 12px; }
   .schedule-title { font-size: 14px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  body { animation: appear .65s ease-out both; }
+  .page-reveal { opacity: 0; }
+  .page-reveal.is-visible, .page-reveal:focus-within { opacity: 1; transition: opacity .7s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-anim .schedule-day .schedule-day-meta,
+  .js-anim .schedule-day .schedule-list li,
+  .js-anim .detail-lines--after-schedule { opacity: 1; transform: none; }
+  .js-anim .schedule-day .schedule-list::before { transform: none; }
+}
