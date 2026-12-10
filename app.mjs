@@ -75,6 +75,36 @@ function toast(message) {
   toastTimer = setTimeout(() => node.classList.remove('visible'), 3500);
 }
 
+const musicToggle = byId('music-toggle');
+const backgroundMusic = byId('background-music');
+if (musicToggle && backgroundMusic) {
+  const label = musicToggle.querySelector('.music-label');
+  const syncMusicControl = () => {
+    const playing = !backgroundMusic.paused;
+    musicToggle.setAttribute('aria-pressed', String(playing));
+    label.textContent = playing ? (ja ? '一時停止' : '暂停') : (ja ? '音楽' : '音乐');
+  };
+  backgroundMusic.addEventListener('play', syncMusicControl);
+  backgroundMusic.addEventListener('pause', syncMusicControl);
+  musicToggle.addEventListener('click', async () => {
+    if (!backgroundMusic.paused) {
+      backgroundMusic.pause();
+      return;
+    }
+    if (!backgroundMusic.hasAttribute('src') || backgroundMusic.error) {
+      backgroundMusic.src = backgroundMusic.dataset.src;
+    }
+    try {
+      await backgroundMusic.play();
+    } catch (error) {
+      syncMusicControl();
+      if (error.name !== 'AbortError') {
+        toast(ja ? '音楽を再生できませんでした。もう一度お試しください。' : '音乐未能播放，请再试一次。');
+      }
+    }
+  });
+}
+
 function share() {
   const dialog = byId('share-dialog');
   if (dialog?.showModal) dialog.showModal();
