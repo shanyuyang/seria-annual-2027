@@ -13,6 +13,13 @@
   font-style:normal;
   font-display:swap;
 }
+@font-face{
+  font-family:"Seria Song";
+  src:url("./assets/fonts/source-song-light.woff2?v=20261210-centered1") format("woff2");
+  font-weight:300;
+  font-style:normal;
+  font-display:swap;
+}
 :root{--serif:"Seria Serif SC","Songti SC","STSong","SimSun",serif;--sans:var(--serif)}
 :lang(ja){--serif:"Seria Serif JP","Seria Serif SC","Yu Mincho","Hiragino Mincho ProN",serif;--sans:var(--serif)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
