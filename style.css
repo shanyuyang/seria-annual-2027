@@ -231,7 +231,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   transform: scale(1.2);
 }
 .schedule-time {
-  font-weight: 700;
+  font-weight: 400;
   color: var(--rose);
   font-size: 13.5px;
   line-height: 1.7;
@@ -239,6 +239,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.schedule-time--emphasis { font-weight: 800; }
 .schedule-activity { min-width: 0; }
 .schedule-title {
   display: block;
@@ -253,31 +254,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   font-size: 12.5px;
   line-height: 1.7;
   color: var(--muted);
-}
-.schedule-list li.schedule-highlight {
-  margin: 8px 0 8px -12px;
-  padding: 13px 18px 13px 10px;
-  background: linear-gradient(135deg, rgba(114, 31, 44, 0.055), rgba(215, 185, 140, 0.14));
-  border-left: 2px solid var(--red);
-  border-radius: 0 3px 3px 0;
-}
-.schedule-list li.schedule-highlight::before {
-  left: -17px;
-  top: 22px;
-  width: 7px;
-  height: 7px;
-  background: var(--red);
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px var(--paper);
-  animation: emberPulse 3.2s ease-in-out infinite;
-}
-.schedule-list li.schedule-highlight:hover::before {
-  background: var(--red);
-  border-color: var(--red);
-}
-@keyframes emberPulse {
-  0%, 100% { box-shadow: 0 0 0 3px var(--paper), 0 0 0 3px rgba(163, 60, 71, 0.32); }
-  50% { box-shadow: 0 0 0 3px var(--paper), 0 0 0 8px rgba(163, 60, 71, 0); }
 }
 .js-anim .schedule-day .schedule-day-meta,
 .js-anim .schedule-day .schedule-list li,
@@ -310,20 +286,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   opacity: 1;
   transform: none;
   transition: opacity .7s cubic-bezier(.22, 1, .36, 1) .1s, transform .7s cubic-bezier(.22, 1, .36, 1) .1s;
-}
-.schedule-list li.schedule-highlight .schedule-time {
-  color: var(--red);
-}
-.schedule-list li.schedule-highlight .schedule-title {
-  color: var(--red);
-}
-.schedule-list li.schedule-highlight .schedule-title::before {
-  content: "◆";
-  display: inline-block;
-  margin-right: 7px;
-  font-size: 8px;
-  vertical-align: 2px;
-  color: var(--rose);
 }
 .detail-lines--after-schedule {
   margin-top: 52px;
@@ -395,14 +357,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
     left: -21px;
     top: 17px;
   }
-  .schedule-list li.schedule-highlight {
-    margin: 7px 0 7px -8px;
-    padding: 11px 12px 11px 6px;
-  }
-  .schedule-list li.schedule-highlight::before {
-    left: -15px;
-    top: 20px;
-  }
   .schedule-time { font-size: 13px; }
   .schedule-title { font-size: 15px; line-height: 1.6; }
   .schedule-list small { font-size: 12px; }
@@ -440,8 +394,11 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   .js-anim .schedule-day .schedule-list::before { transform: none; }
 }
 
-.schedule-list li:first-child .schedule-title,
-.schedule-list li.schedule-highlight .schedule-title { font-weight: 700; }
+.schedule-list li:first-child .schedule-title { font-weight: 700; }
+.schedule-title--accent {
+  font-weight: 700;
+  color: var(--red);
+}
 
 .gala-fireworks {
   position: fixed;
