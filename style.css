@@ -184,20 +184,20 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 .schedule-list {
   --schedule-indent: 28px;
-  --firecracker-top: 22px;
+  --schedule-marker-top: 22px;
   list-style: none;
   margin: 0;
   padding: 0;
   position: relative;
 }
-.schedule-list--firecrackers::before {
+.schedule-list--burst::before {
   content: "";
   position: absolute;
   left: 4px;
-  top: 0;
-  bottom: 0;
+  top: var(--schedule-marker-top);
+  bottom: var(--schedule-marker-top);
   width: 1px;
-  background: var(--gold);
+  background: linear-gradient(to bottom, var(--gold), #d7b98c59);
   transform-origin: top center;
 }
 .schedule-list li {
@@ -208,22 +208,24 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   align-items: baseline;
   padding: 10px 0 10px var(--schedule-indent);
 }
-.schedule-list--firecrackers li::before,
-.schedule-list--firecrackers li::after {
+.schedule-list--burst li::before,
+.schedule-list--burst li::after {
   content: "";
   position: absolute;
   left: 4.5px;
   pointer-events: none;
 }
-.schedule-list--firecrackers li::before {
-  top: 0;
-  bottom: 0;
-  width: 26px;
-  transform: translateX(-50%);
-  background: url("./assets/schedule-firecracker-pair.png") center top / 26px 14px no-repeat round;
+.schedule-list--burst li::before {
+  top: var(--schedule-marker-top);
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--paper);
 }
-.schedule-list--firecrackers li::after {
-  top: var(--firecracker-top);
+.schedule-list--burst li::after {
+  top: var(--schedule-marker-top);
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -233,24 +235,76 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
               -17px 0 #a82f3c, -11px -11px #df9c3d;
   opacity: 0;
 }
-.schedule-list--firecrackers li.is-popping::before {
-  animation: schedule-firecracker-pop .55s ease-out;
+.schedule-list--burst li.is-popping::before {
+  animation: schedule-marker-pop .76s ease-out;
 }
-.schedule-list--firecrackers li.is-popping::after {
-  animation: schedule-firecracker-burst .55s ease-out;
+.schedule-list--burst li.is-popping::after {
+  animation: schedule-marker-burst .55s ease-out;
 }
-@keyframes schedule-firecracker-pop {
-  16% { transform: translateX(-50%) scaleX(1.1); }
-  30%, 64% { opacity: .16; }
+@keyframes schedule-marker-pop {
+  12% {
+    transform: translate(-50%, -50%) scale(1.4);
+    background: var(--gold);
+  }
+  24%, 72% { opacity: 0; }
 }
-@keyframes schedule-firecracker-burst {
+@keyframes schedule-marker-burst {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(.15); }
   30% { opacity: 1; }
   100% { opacity: 0; transform: translate(-50%, -50%) rotate(24deg) scale(1.45); }
 }
+.schedule-marker-fragments {
+  position: absolute;
+  z-index: 1;
+  top: var(--schedule-marker-top);
+  left: 4.5px;
+  pointer-events: none;
+}
+.schedule-marker-fragments::before,
+.schedule-marker-fragments::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 5px;
+  height: 4px;
+  background: var(--rose);
+  clip-path: polygon(0 20%, 77% 0, 100% 65%, 32% 100%);
+  animation: schedule-marker-fall .74s ease-in both;
+}
+.schedule-marker-fragments::before {
+  --kick: -7px;
+  --drift: -15px;
+  --fall: 42px;
+  --spin: -155deg;
+}
+.schedule-marker-fragments::after {
+  --kick: 8px;
+  --drift: 14px;
+  --fall: 50px;
+  --spin: 180deg;
+  background: #ba6b23;
+  animation-delay: .045s;
+}
+@keyframes schedule-marker-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(.4);
+    animation-timing-function: ease-out;
+  }
+  16% {
+    opacity: 1;
+    transform: translate(var(--kick), -5px) rotate(calc(var(--spin) * .25));
+  }
+  72% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), var(--fall)) rotate(var(--spin));
+  }
+}
 .schedule-fortune {
   position: absolute;
-  top: var(--firecracker-top);
+  top: var(--schedule-marker-top);
   left: 4.5px;
   width: 18px;
   height: 18px;
@@ -324,7 +378,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   opacity: 0;
   transform: translateY(14px);
 }
-.js-anim .schedule-day .schedule-list--firecrackers::before {
+.js-anim .schedule-day .schedule-list--burst::before {
   transform: scaleY(0);
 }
 .js-anim .schedule-day.is-visible .schedule-day-meta {
@@ -332,7 +386,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   transform: none;
   transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
 }
-.js-anim .schedule-day.is-visible .schedule-list--firecrackers::before {
+.js-anim .schedule-day.is-visible .schedule-list--burst::before {
   transform: scaleY(1);
   transition: transform .95s cubic-bezier(.22, 1, .36, 1) .12s;
 }
@@ -402,7 +456,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   }
   .schedule-list {
     --schedule-indent: 22px;
-    --firecracker-top: 20px;
+    --schedule-marker-top: 20px;
   }
   .schedule-list li {
     grid-template-columns: 92px 1fr;
@@ -443,7 +497,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   .js-anim .schedule-day .schedule-day-meta,
   .js-anim .schedule-day .schedule-list li,
   .js-anim .detail-lines--after-schedule { opacity: 1; transform: none; }
-  .js-anim .schedule-day .schedule-list--firecrackers::before { transform: none; }
+  .js-anim .schedule-day .schedule-list--burst::before { transform: none; }
 }
 
 .schedule-list li:first-child .schedule-title { font-weight: 700; }
