@@ -668,15 +668,14 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   color: #674b2b;
   font-size: 13px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 950px) and (hover: none) and (pointer: coarse) {
   .program-section {
     padding: 10px 0;
   }
   .program-scroll {
-    min-height: 0;
-    padding: 54px clamp(30px, 10vw, 70px) 60px;
-    background: #fff3d8;
-    border-image: url("./assets/program-handscroll.webp") 26% 24% 34% 24% fill / 100px 24% 128px 24%;
+    min-height: min(165vw, 760px);
+    padding: clamp(58px, 15vw, 100px) clamp(30px, 11vw, 92px);
+    background-image: url("./assets/program-hanging-scroll.webp");
   }
   .program-scroll h2 {
     margin-bottom: 14px;
