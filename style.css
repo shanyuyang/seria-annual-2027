@@ -617,16 +617,9 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   font: 400 15px/1.5 var(--serif);
   overflow-wrap: anywhere;
 }
-.program-list--timed > li {
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
-}
-.program-list time,
 .program-performer {
   color: var(--gold);
   font-size: 13px;
-}
-.program-list time {
-  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 800px) {
   .program-section {
@@ -646,7 +639,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
     gap: 7px;
     font-size: 14px;
   }
-  .program-list time,
   .program-performer {
     font-size: 12px;
   }
