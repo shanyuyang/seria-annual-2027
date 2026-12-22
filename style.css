@@ -576,62 +576,49 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 
 .program-section {
   max-width: none;
-  padding: 40px max(45px, calc((100% - 1070px) / 2)) 48px;
+  padding: 14px 0;
   background: var(--red);
-  color: var(--paper);
 }
 .program-scroll {
-  position: relative;
-  margin-inline: 10px;
-  padding: 32px clamp(26px, 5vw, 62px) 38px;
-  border-inline: 1px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 35.7vw;
+  padding: clamp(38px, 4.8vw, 82px) max(10%, calc((100% - 1160px) / 2));
+  background: #fff3d8 url("./assets/program-handscroll.webp") center / 100% 100% no-repeat;
+  color: #51391f;
 }
-.program-scroll-edge {
-  position: absolute;
-  inset-inline: -9px;
-  height: 8px;
-  border-block: 1px solid var(--gold);
-  border-radius: 8px;
-  pointer-events: none;
-}
-.program-scroll-edge--top { top: -4px; }
-.program-scroll-edge--bottom { bottom: -4px; }
-.program-scroll-edge::before,
-.program-scroll-edge::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-}
-.program-scroll-edge::before { left: -1px; }
-.program-scroll-edge::after { right: -1px; }
 .program-scroll h2 {
-  margin: 0 0 24px;
+  margin: 0 0 clamp(10px, 1.5vw, 22px);
+  color: #805e2b;
   text-align: center;
 }
 .program-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(32px, 6vw, 84px);
+}
+.program-group:first-child {
+  padding-right: clamp(18px, 3vw, 42px);
+}
+.program-group + .program-group {
+  border-left: 1px solid #a57d456e;
+  padding-left: clamp(18px, 3vw, 42px);
 }
 .program-group h3 {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 11px;
-  color: var(--gold);
+  justify-content: center;
+  gap: 11px;
+  margin: 0 0 6px;
+  color: #725326;
   font: 400 19px/1.6 var(--serif);
-  white-space: nowrap;
 }
 .program-group h3::before,
 .program-group h3::after {
   content: "";
-  flex: 1;
+  width: clamp(16px, 3vw, 42px);
   height: 1px;
-  background: #d7b98c6b;
+  background: #a57d457d;
 }
 .program-list {
   list-style: none;
@@ -642,32 +629,40 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
-  gap: 12px;
-  padding: 8px 0;
+  gap: 10px;
+  padding: 6px 0;
   font: 400 15px/1.5 var(--serif);
   overflow-wrap: anywhere;
 }
 .program-performer {
-  color: var(--gold);
+  color: #674b2b;
   font-size: 13px;
 }
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .program-section {
-    padding-inline: 17px;
+    padding: 10px 0;
   }
   .program-scroll {
-    padding: 30px 18px 34px;
+    min-height: 0;
+    padding: 54px clamp(30px, 10vw, 70px) 60px;
+    background: #fff3d8;
+    border-image: url("./assets/program-handscroll.webp") 26% 24% 34% 24% fill / 100px 24% 128px 24%;
   }
   .program-scroll h2 {
-    margin-bottom: 19px;
+    margin-bottom: 14px;
   }
   .program-groups {
     grid-template-columns: 1fr;
-    row-gap: 20px;
+    row-gap: 15px;
+  }
+  .program-group:first-child {
+    padding-right: 0;
+  }
+  .program-group + .program-group {
+    border-left: 0;
+    padding-left: 0;
   }
   .program-list > li {
-    gap: 8px;
-    padding-block: 7px;
     font-size: 14px;
   }
   .program-performer {
