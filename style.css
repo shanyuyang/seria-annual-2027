@@ -577,7 +577,6 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .program-section {
   max-width: none;
   padding: 14px 0;
-  background: var(--red);
 }
 .program-scroll {
   display: flex;
