@@ -575,7 +575,12 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 
 .program-section {
-  padding-top: 0;
+  max-width: none;
+  padding: 44px max(45px, calc((100% - 1070px) / 2)) 52px;
+  background: var(--red);
+  color: var(--paper);
+  outline: 1px solid #d7b98c50;
+  outline-offset: -14px;
 }
 .program-section h2 {
   margin: 0 0 22px;
@@ -589,11 +594,11 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .program-group {
   padding: 14px 22px 10px;
   border: 1px solid #d7b98c80;
-  background: #d7b98c0e;
+  background: #52182347;
 }
 .program-group h3 {
   margin: 0 0 8px;
-  color: var(--red);
+  color: var(--gold);
   font: 400 18px/1.6 var(--serif);
 }
 .program-list {
@@ -608,7 +613,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   gap: 10px;
   padding: 10px 0;
   border-top: 1px solid #d7b98c59;
-  color: var(--ink);
+  color: var(--paper);
   font: 400 15px/1.5 var(--serif);
   overflow-wrap: anywhere;
 }
@@ -617,11 +622,17 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 .program-list time,
 .program-performer {
-  color: var(--rose);
+  color: var(--gold);
   font-size: 13px;
 }
 .program-list time {
   font-variant-numeric: tabular-nums;
+}
+@media (max-width: 800px) {
+  .program-section {
+    padding: 32px 28px 38px;
+    outline-offset: -12px;
+  }
 }
 @media (max-width: 680px) {
   .program-groups {
