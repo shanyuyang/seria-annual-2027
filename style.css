@@ -579,13 +579,60 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   padding: 14px 0;
 }
 .program-scroll {
+  --scroll-art: url("./assets/program-handscroll-brocade.webp");
+  --scroll-window: inset(0 8%);
+  --scroll-fold: inset(0 50%);
+  --start-rod-cut: inset(0 92% 0 0);
+  --end-rod-cut: inset(0 0 0 92%);
+  --start-rod-fold: translateX(42%);
+  --end-rod-fold: translateX(-42%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 35.7vw;
-  padding: clamp(38px, 4.8vw, 82px) max(10%, calc((100% - 1160px) / 2));
-  background: #fff3d8 url("./assets/program-handscroll.webp") center / 100% 100% no-repeat;
+  min-height: 37.7vw;
+  padding: clamp(64px, 6.4vw, 120px) max(13%, calc((100% - 1160px) / 2));
   color: #51391f;
+}
+.program-scroll-art,
+.program-scroll::before,
+.program-scroll::after {
+  position: absolute;
+  inset: 0;
+  background: var(--scroll-art) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.program-scroll-art {
+  clip-path: var(--scroll-window);
+  z-index: -1;
+}
+.program-scroll::before,
+.program-scroll::after {
+  content: "";
+  z-index: 1;
+}
+.program-scroll::before { clip-path: var(--start-rod-cut); }
+.program-scroll::after { clip-path: var(--end-rod-cut); }
+@media (prefers-reduced-motion: no-preference) {
+  .js-anim .program-scroll-art {
+    transition: clip-path 1.15s cubic-bezier(.22, .75, .28, 1);
+  }
+  .js-anim .program-scroll::before,
+  .js-anim .program-scroll::after {
+    transition: transform 1.15s cubic-bezier(.22, .75, .28, 1);
+  }
+  .js-anim .program-scroll > :is(h2, .program-groups) {
+    transition: opacity .42s ease .5s, transform .42s ease .5s;
+  }
+  .js-anim .program-section:not(.is-visible) .program-scroll-art { clip-path: var(--scroll-fold); }
+  .js-anim .program-section:not(.is-visible) .program-scroll::before { transform: var(--start-rod-fold); }
+  .js-anim .program-section:not(.is-visible) .program-scroll::after { transform: var(--end-rod-fold); }
+  .js-anim .program-section:not(.is-visible) .program-scroll > :is(h2, .program-groups) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 @font-face {
   font-family: "Program Brush SC";
@@ -674,7 +721,13 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   .program-scroll {
     min-height: min(165vw, 760px);
     padding: clamp(58px, 15vw, 100px) clamp(30px, 11vw, 92px);
-    background-image: url("./assets/program-hanging-scroll.webp");
+    --scroll-art: url("./assets/program-hanging-scroll.webp");
+    --scroll-window: inset(4% 0);
+    --scroll-fold: inset(4% 0 96% 0);
+    --start-rod-cut: inset(0 0 96% 0);
+    --end-rod-cut: inset(96% 0 0 0);
+    --start-rod-fold: translateY(0);
+    --end-rod-fold: translateY(-92%);
   }
   .program-scroll h2 {
     margin-bottom: 14px;
