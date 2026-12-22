@@ -588,10 +588,40 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   background: #fff3d8 url("./assets/program-handscroll.webp") center / 100% 100% no-repeat;
   color: #51391f;
 }
+@font-face {
+  font-family: "Program Brush SC";
+  src: url("./assets/fonts/program-title-sc.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Program Brush JP";
+  src: url("./assets/fonts/program-title-jp.woff2") format("woff2");
+  font-display: swap;
+}
 .program-scroll h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2vw, 16px);
   margin: 0 0 clamp(10px, 1.5vw, 22px);
-  color: #805e2b;
+  color: #8a632e;
+  font: 400 clamp(36px, 5vw, 66px)/1.16 "Program Brush SC", var(--serif);
+  letter-spacing: .045em;
   text-align: center;
+}
+.program-scroll h2:lang(ja) {
+  font-family: "Program Brush JP", var(--serif);
+  font-size: clamp(27px, 4.4vw, 54px);
+}
+.program-scroll h2::before,
+.program-scroll h2::after {
+  content: "";
+  flex: 0 0 clamp(42px, 7.5vw, 92px);
+  aspect-ratio: 3;
+  background: url("./assets/program-title-cloud.webp") center / contain no-repeat;
+}
+.program-scroll h2::after {
+  transform: scaleX(-1);
 }
 .program-groups {
   display: grid;
