@@ -575,8 +575,7 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 
 .program-section {
-  max-width: none;
-  padding: 14px 0;
+  padding-block: 14px;
 }
 .program-scroll {
   --scroll-art: url("./assets/program-handscroll-brocade.webp");
@@ -592,8 +591,8 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 37.7vw;
-  padding: clamp(64px, 6.4vw, 120px) max(13%, calc((100% - 1160px) / 2));
+  min-height: 420px;
+  padding: clamp(58px, 5vw, 76px) 13%;
   color: #51391f;
 }
 .program-scroll-art,
@@ -616,14 +615,14 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 .program-scroll::before { clip-path: var(--start-rod-cut); }
 .program-scroll::after { clip-path: var(--end-rod-cut); }
 @media (prefers-reduced-motion: no-preference) {
-  .js-anim .program-scroll-art {
+  .js-anim .program-section.is-visible .program-scroll-art {
     transition: clip-path 1.15s cubic-bezier(.22, .75, .28, 1);
   }
-  .js-anim .program-scroll::before,
-  .js-anim .program-scroll::after {
+  .js-anim .program-section.is-visible .program-scroll::before,
+  .js-anim .program-section.is-visible .program-scroll::after {
     transition: transform 1.15s cubic-bezier(.22, .75, .28, 1);
   }
-  .js-anim .program-scroll > :is(h2, .program-groups) {
+  .js-anim .program-section.is-visible .program-scroll > :is(h2, .program-groups) {
     transition: opacity .42s ease .5s, transform .42s ease .5s;
   }
   .js-anim .program-section:not(.is-visible) .program-scroll-art { clip-path: var(--scroll-fold); }
@@ -716,11 +715,11 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
 }
 @media (max-width: 760px), (max-width: 950px) and (hover: none) and (pointer: coarse) {
   .program-section {
-    padding: 10px 0;
+    padding-block: 10px;
   }
   .program-scroll {
-    min-height: min(165vw, 760px);
-    padding: clamp(58px, 15vw, 100px) clamp(30px, 11vw, 92px);
+    min-height: 0;
+    padding: clamp(50px, 13vw, 82px) clamp(19px, 7%, 60px);
     --scroll-art: url("./assets/program-hanging-scroll.webp");
     --scroll-window: inset(4% 0);
     --scroll-fold: inset(4% 0 96% 0);
@@ -731,6 +730,10 @@ select{display:block;width:100%;min-width:0;max-width:100%;border:0;border-botto
   }
   .program-scroll h2 {
     margin-bottom: 14px;
+  }
+  .program-scroll h2::before,
+  .program-scroll h2::after {
+    flex-basis: clamp(34px, 11vw, 50px);
   }
   .program-groups {
     grid-template-columns: 1fr;
