@@ -207,9 +207,9 @@ byId('calendar-button')?.addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast(copy.calendarToast);
 });
-const scheduleRows = document.querySelectorAll('.schedule-list li');
+const scheduleRows = document.querySelectorAll('.schedule-list > li');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-for (const row of document.querySelectorAll('.schedule-list--burst li')) {
+for (const row of document.querySelectorAll('.schedule-list--burst > li')) {
   const popMarker = () => {
     if (reducedMotion.matches || row.classList.contains('is-popping')) return;
     const fragments = document.createElement('span');
