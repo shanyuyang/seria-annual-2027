@@ -245,5 +245,5 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     section.classList.add('page-reveal');
     io.observe(section);
   });
-  document.querySelectorAll('.schedule-day, .detail-lines--after-schedule, .program-section').forEach(el => io.observe(el));
+  document.querySelectorAll('.schedule-day, .detail-lines--after-schedule').forEach(el => io.observe(el));
 }
